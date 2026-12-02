@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#171126" />
+  <title>深夜小摊</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hud" aria-label="游戏状态">
+      <div><span>得分</span><strong id="score">0</strong></div>
+      <div class="combo"><span>连击</span><strong id="combo">×1</strong></div>
+      <div><span>时间</span><strong id="time">60</strong></div>
+    </header>
+
+    <section id="game" class="game" aria-label="深夜小摊游戏区域">
+      <div class="sign"><b>深夜小摊</b><small>今晚也要好好营业</small></div>
+      <div id="order" class="order">客人要：🍔</div>
+      <div id="challenge" class="challenge">本关：新手营业</div>
+      <div id="items" class="items" aria-hidden="true"></div>
+      <div id="player" class="player"><span>🧺</span><i></i></div>
+      <div class="counter"></div>
+      <div id="toast" class="toast" role="status"></div>
+    </section>
+
+    <section id="startPanel" class="panel show">
+      <div class="card hero-card">
+        <p class="eyebrow">从夜市尽头开始</p>
+        <h1>深夜小摊</h1>
+        <p>你用最后的 ¥800 支起小摊。备好食材、接住订单，把它经营成这条街最热闹的店。</p>
+        <div class="progress-line"><span>第 <b id="day">1</b> 晚</span><span>现金 <b id="cash">¥800</b></span><span>摊位 <b id="stallLevel">Lv.1</b></span></div>
+        <p class="prep-title">今晚怎么备货？</p>
+        <div id="prepChoices" class="prep-choices">
+          <button data-plan="steady" class="selected"><b>稳妥备货</b><small>成本 ¥80 · 45 秒</small></button>
+          <button data-plan="busy"><b>冲刺夜市</b><small>成本 ¥160 · 60 秒</small></button>
+          <button data-plan="festival"><b>节庆加量</b><small>成本 ¥260 · 75 秒</small></button>
+        </div>
+        <div class="tips"><span>🎯 接订单食材</span><span>🔥 连击涨售价</span><span>💰 收摊做升级</span></div>
+        <button id="startButton" class="primary">备货并出摊</button>
+      </div>
+    </section>
+
+    <section id="resultPanel" class="panel" aria-live="polite">
+      <div class="card">
+        <p class="eyebrow">今日打烊</p>
+        <h2 id="resultTitle">不错的第一晚！</h2>
+        <div class="result-score"><span>今晚营业额</span><strong id="finalScore">¥0</strong></div>
+        <div class="result-grid"><span>最高连击<b id="maxCombo">0</b></span><span>净利润<b id="coins">¥0</b></span></div>
+        <button id="doubleButton" class="reward">🎬 看完整广告 · 营业额翻倍</button>
+        <button id="upgradeButton" class="upgrade">升级摊位（¥<span id="upgradeCost">500</span>）</button>
+        <button id="againButton" class="primary">收摊回家</button>
+      </div>
+    </section>
+
+    <section id="revivePanel" class="panel">
+      <div class="card compact">
+        <p class="eyebrow">失误啦</p>
+        <h2>要继续营业吗？</h2>
+        <p>观看一次激励广告，保留分数并继续 15 秒。</p>
+        <button id="reviveButton" class="reward">🎬 看完整广告 · 继续营业 15 秒</button>
+        <button id="giveUpButton" class="ghost">直接结算</button>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

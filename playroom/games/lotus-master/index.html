@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#173f38">
+  <title>挖藕大师</title>
+  <script src="safe-area.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <header class="hud">
+      <div><span class="label" id="fieldText">莲塘</span><strong id="pondText">村口浅塘</strong></div>
+      <div class="grand-goal"><span><b id="harvestText">0</b> / 100,000 根</span><i><em id="harvestBar"></em></i></div>
+      <button id="mapBtn" class="map-btn">🗺 拓塘</button>
+      <div class="money"><span>🪙</span><strong id="moneyText">0</strong></div>
+      <button id="soundBtn" class="icon-btn" aria-label="切换声音">🔊</button>
+    </header>
+
+    <section class="stage" aria-label="莲藕挖掘区">
+      <canvas id="gameCanvas"></canvas>
+      <button id="areaBtn" class="area-btn" type="button">全塘选区</button>
+      <div class="operation-steps dig-steps"><div id="digStep1" class="op-step active"><b>1</b><span>探藕</span></div><i></i><div id="digStep2" class="op-step"><b>2</b><span>冲泥</span></div><i></i><div id="digStep3" class="op-step"><b>3</b><span>起藕</span></div></div>
+      <div id="tip" class="tip">按住泥面冲水，顺着荷梗找莲藕</div>
+      <button id="scanBtn" class="scan-btn hidden"><span>◉</span> 声呐扫描</button>
+      <div id="toolBadge" class="tool-badge">小水瓢 · 单股水流</div>
+      <div id="digTools" class="tool-dock scene-tools">
+        <button class="tool-card selected" data-tool-kind="dig" data-tool-id="scoop"><b>🥄</b><span>小水瓢</span><small>已拥有</small></button>
+        <button class="tool-card" data-tool-kind="dig" data-tool-id="water"><b>💦</b><span>手压水枪</span><small>首次免费</small></button>
+        <button class="tool-card" data-tool-kind="dig" data-tool-id="fan"><b>🌊</b><span>扇形喷头</span><small>首次免费</small></button>
+        <button class="tool-card" data-tool-kind="dig" data-tool-id="pump"><b>⚙️</b><span>抽泥泵</span><small>首次免费</small></button>
+        <button class="tool-card" data-tool-kind="dig" data-tool-id="drone"><b>🚁</b><span>采藕无人机</span><small>首次免费</small></button>
+      </div>
+      <div id="resultCard" class="result-card hidden">
+        <small id="resultTag">完整出土</small>
+        <h2 id="resultTitle">七节白玉藕</h2>
+        <div class="score-row"><span>完整度</span><strong id="integrityText">100%</strong></div>
+        <div class="score-row"><span>长度 / 藕节</span><strong id="lengthText">1.8米 · 6节</strong></div>
+        <div class="score-row"><span>稀有度</span><strong id="rarityText">★★</strong></div>
+        <div class="score-row"><span>价值</span><strong id="valueText">+36</strong></div>
+        <button id="continueBtn" class="primary">装进竹筐</button>
+      </div>
+      <button id="pauseBtn" class="pause-btn" aria-label="暂停">Ⅱ</button>
+    </section>
+
+    <section class="basket-panel">
+      <div class="basket-head">
+        <div><span class="label">今日收获</span><strong><span id="basketText">0</span>/<span id="capacityText">3</span> 筐位 · <span id="basketLotusText">0</span>根</strong></div>
+        <button id="sellBtn" class="sell-btn" disabled>去清洗出售</button>
+      </div>
+      <div id="basketSlots" class="basket-slots"></div>
+    </section>
+
+    <nav class="upgrades" aria-label="升级工具">
+      <button class="upgrade" data-upgrade="pressure">
+        <span class="upgrade-icon">💦</span><span><b>水枪压力</b><small id="pressureLevel">Lv.1 · 100币</small></span>
+      </button>
+      <button class="upgrade" data-upgrade="scanner">
+        <span class="upgrade-icon">📡</span><span><b>探藕范围</b><small id="scannerLevel">Lv.1 · 100币</small></span>
+      </button>
+      <button class="upgrade" data-upgrade="basket">
+        <span class="upgrade-icon">🧺</span><span><b>竹筐容量</b><small id="basketLevel">Lv.1 · 100币</small></span>
+      </button>
+    </nav>
+  </main>
+
+  <div id="startScreen" class="overlay">
+    <div class="splash-art" aria-hidden="true"><span>🪷</span><i></i></div>
+    <p class="eyebrow">一铲下去 · 藕断丝连</p>
+    <h1>挖藕大师</h1>
+    <p>冲开淤泥，顺藤摸藕。<br>整根出土才卖得上好价钱！</p>
+    <button id="startBtn" class="primary big">下塘开挖</button>
+    <small>按住冲泥 · 看准后向上拖出</small>
+  </div>
+
+  <div id="pauseScreen" class="overlay hidden" role="dialog" aria-modal="true" aria-label="暂停菜单">
+    <div id="pauseMenu">
+      <h2>已暂停</h2>
+      <button id="resumeBtn" class="primary big">继续游戏</button>
+      <button id="resetBtn" class="text-btn">重新开始</button>
+    </div>
+    <div id="restartPrompt" class="hidden">
+      <h2>重新开始游戏？</h2>
+      <p>将从村口浅塘第 1 关重新开始，清空金币、竹筐、收获和升级。工具的购买、试用记录和视频解锁进度会保留。</p>
+      <button id="cancelRestart" class="primary big">取消，返回暂停菜单</button>
+      <button id="confirmRestart" class="text-btn">确认重新开始</button>
+    </div>
+  </div>
+
+  <div id="stationScreen" class="overlay station hidden">
+    <button id="leaveWashBtn" class="return-btn">‹ 返回莲塘</button>
+    <p class="eyebrow">莲塘收购站 · 独立清洗间</p><h2 id="stationTitle">亲手洗藕</h2>
+    <div class="wash-steps"><div id="washStep1" class="wash-step active"><b>1</b><span>冲浮泥</span></div><i></i><div id="washStep2" class="wash-step"><b>2</b><span>刷藕节</span></div><i></i><div id="washStep3" class="wash-step"><b>3</b><span>清水漂洗</span></div></div>
+    <div id="washer" class="washer"><canvas id="washCanvas"></canvas><div id="washerMud" class="washer-mud"></div><div id="washTool" class="wash-tool">🚿</div><div id="scrubHint" class="scrub-hint">按住移动水枪冲掉浮泥</div></div>
+    <div class="scale"><span>⚖</span><strong id="weightText">0.0 kg</strong></div>
+    <div class="clean-progress"><i id="cleanBar"></i></div>
+    <p id="stationText">第1步：按住移动水枪，冲掉表面浮泥</p>
+    <p id="expansionHint" aria-live="polite"></p>
+    <div id="washTools" class="tool-dock wash-tools">
+      <button class="tool-card selected" data-tool-kind="wash" data-tool-id="hose"><b>🚿</b><span>冲洗水管</span><small>已拥有</small></button>
+      <button class="tool-card" data-tool-kind="wash" data-tool-id="brush"><b>🪥</b><span>藕节刷</span><small>首次免费</small></button>
+      <button class="tool-card" data-tool-kind="wash" data-tool-id="roller"><b>🧽</b><span>电动滚刷</span><small>首次免费</small></button>
+      <button class="tool-card" data-tool-kind="wash" data-tool-id="bubble"><b>🫧</b><span>气泡清洗机</span><small>首次免费</small></button>
+      <button class="tool-card" data-tool-kind="wash" data-tool-id="line"><b>🏭</b><span>自动清洗线</span><small>首次免费</small></button>
+    </div>
+    <button id="collectSaleBtn" class="primary hidden">收下金币</button>
+  </div>
+
+  <div id="mapScreen" class="overlay map-screen hidden">
+    <h2>拓塘地图</h2>
+    <div id="mapCards" class="map-cards"></div>
+    <p class="map-note">达到数量目标并备齐金币，才能承包下一片莲塘</p>
+    <button id="closeMapBtn" class="return-btn">‹ 返回莲塘</button>
+  </div>
+
+  <div id="unlockScreen" class="overlay unlock-screen hidden">
+    <div class="unlock-card"><button id="closeUnlockBtn" class="return-btn">‹ 返回工具栏</button><div id="unlockIcon" class="unlock-icon">⚙️</div><h2 id="unlockTitle">解锁工具</h2><p id="unlockDesc">首次试用已用完</p><button id="buyToolBtn" class="primary">金币购买</button><button id="videoToolBtn" class="video-choice">🎬 看视频再试用一次</button><small>视频未完整观看不会发放试用</small></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <section id="medalScreen" class="overlay medal-screen hidden" role="dialog" aria-modal="true" aria-labelledby="medalTitle">
+    <div class="medal-seal" aria-hidden="true">莲</div>
+    <p class="eyebrow">十万根收获奖章</p>
+    <h2 id="medalTitle">莲塘丰收大师</h2>
+    <p id="medalTotal"></p>
+    <button id="medalContinue" class="primary">收下奖章 · 继续挖藕</button>
+  </section>
+  <button id="privacyBtn" class="privacy-link">隐私政策</button>
+  <div id="privacyScreen" class="overlay hidden">
+    <button id="closePrivacyBtn" class="return-btn">‹ 返回游戏</button>
+    <iframe id="privacyContent" title="隐私政策" data-src="privacy.html"></iframe>
+  </div>
+  <script src="ad-config.js"></script>
+  <script src="ads.js"></script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

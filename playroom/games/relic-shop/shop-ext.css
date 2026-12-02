@@ -1,0 +1,30 @@
+/* 扩展样式：藏档里的配件进度与缺失提示 */
+.parts-status{margin:10px 0 0;padding:8px 10px;background:#00000012;border:1px solid #00000026;border-radius:4px;font-size:13px;letter-spacing:1px}
+
+/* 故事章节 + 首页收录栏 */
+.room-story-chapter{margin:4px 0 0;font-size:12px;letter-spacing:2px;color:#c9ab6f}
+.story-index{margin:12px 0 0;padding:10px 12px;border:1px solid #8d775455;border-radius:2px;background:#1b221dcc}
+.story-index h2{margin:0 0 6px;font-size:14px;font-weight:normal;letter-spacing:2px;color:#d9c08a}
+.story-index ol{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.story-index button{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:3px 12px;width:100%;min-height:46px;padding:7px 4px;background:none;border:0;border-bottom:1px solid #ffffff20;color:#e9dcc3;font:14px Georgia,serif;text-align:left;cursor:pointer}
+.story-index li:last-child button{border-bottom:0}
+.story-index button:active{background:#ffffff08}
+.story-name{grid-area:1/1;font-weight:bold;letter-spacing:1px;overflow-wrap:anywhere}
+.story-state{grid-area:2/1;font-size:12px;overflow-wrap:anywhere;color:#8f8a78}
+.story-chevron{grid-area:1/2/span 2;font-size:21px;color:#c9ab6f}
+.story-state.open{color:#e2c27f}
+.story-archive{width:min(88vw,420px);max-height:78vh;overflow:auto;background:#efe3c8;color:#2b2720;border:1px solid #8a6b43;border-radius:5px;padding:16px 18px;overflow-wrap:anywhere}
+.story-archive h2{margin:0 0 4px;font-size:20px;letter-spacing:2px}
+.story-logline{margin:0 0 10px;font-size:13px;color:#6a5a42}
+.story-archive ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.story-archive li{padding:8px 10px;border-left:3px solid #c9b082;background:#00000008}
+.story-archive li.current{border-left-color:#8a5a2b;background:#00000012}
+.story-archive li b{display:block;margin-bottom:3px;font-size:13px;letter-spacing:1px}
+.story-archive li span{font-size:14px;line-height:1.7}
+.room-story-copy,.story-archive li span,.story-logline,.story-note{white-space:pre-line}
+.story-notes-title{font-size:14px;color:#6a5a42;margin:12px 0 6px}
+.story-note{font-size:14px;margin:3px 0 7px}
+.story-close{margin-top:12px;background:#d8c398;color:#232922;padding:8px 14px;border:0;border-radius:3px;font:inherit;cursor:pointer}
+
+.story-close:focus,.story-close:focus-visible{outline:2px solid #8a6b43;outline-offset:2px}
+.story-index button:focus-visible{outline:1px dashed #c9ab6f;outline-offset:1px}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#102c25">
+  <title>只剩3000块：开石翻身记</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="enhanced.css">
+  <link rel="stylesheet" href="risk.css">
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div><small>开石翻身记 · 第 <b id="day">1</b> 日</small><h1 id="sceneTitle">原石商铺</h1></div>
+      <div class="wallet"><span>🪙 <b id="coins">3000</b></span><span>🏮 <b id="rep">0</b></span></div>
+    </header>
+    <div id="journey" class="journey"><span class="active">1 选石</span><i></i><span>2 察石</span><i></i><span>3 开石</span><i></i><span>4 雕琢</span><i></i><span>5 出手</span></div>
+
+    <section id="market" class="scene active">
+      <div class="hero"><div><small>今日货源</small><strong>眼力决定利润</strong></div><div class="hero-actions"><button id="refreshMarket" class="ghost">换一批 · 80</button><button id="adRefresh" class="ghost">广告 · 免费换货</button></div></div>
+      <div class="risk-strip"><span>今日铺租 <b id="rent">152</b></span><span>连续切垮 <b id="failStreak">0</b></span><span>最低原石 <b>500</b></span></div>
+      <div id="reliefPanel" class="relief-panel hidden"><div><small>资金见底也能继续</small><b>玉石行会周转站</b><p>没有原石、玉料或珠宝时开放，不会卡死进程。</p></div><div><button id="freeRelief" class="primary">领取 500 周转金</button><button id="adRelief" class="secondary">广告 · 再领 800</button></div></div>
+      <div id="marketList" class="card-list"></div>
+    </section>
+
+    <section id="wash" class="scene">
+      <div id="washEmpty" class="empty">先去商铺买一块原石</div>
+      <div id="washWorkbench" class="workbench hidden">
+        <div class="stone-stage">
+          <div id="washStone" class="stone interactive-stone"><span>拖动旋转</span><i id="washShine"></i><em class="vein"></em></div>
+          <div id="magnifier" class="magnifier hidden"><span></span></div>
+          <div class="progress"><i id="washProgress"></i></div>
+        </div>
+        <div id="stoneInfo" class="paper"></div>
+        <div class="tool-row"><button id="washButton" class="primary">💦 按住洗石</button><button id="magnifyButton" class="secondary">🔍 放大镜观察</button></div>
+        <div id="inspectPanel" class="inspect-panel hidden"></div>
+        <div class="inspect-tools"><button data-inspect="lamp">🔦 强光灯 · 60</button><button data-inspect="loupe">🔬 十倍镜 · 120</button><button data-inspect="sonic">〽️ 超声探裂 · 260</button><button id="adInspect">广告 · 专家复检</button></div>
+        <button id="sellWashed" class="danger" disabled>低价转手 · 不开石</button>
+        <button id="sendCut" class="secondary" disabled>送去切石</button>
+      </div>
+    </section>
+
+    <section id="cut" class="scene">
+      <div id="cutEmpty" class="empty">洗净原石后才能下刀</div>
+      <div id="cutWorkbench" class="workbench hidden">
+        <div class="cut-stage">
+          <div id="cutStone" class="stone cut-stone interactive-stone"><span id="cutMark"></span><em class="vein"></em></div>
+          <div id="cutLine" class="cut-line"></div>
+          <div class="saw-head">⚙</div>
+        </div>
+        <p class="hint">左右滑动原石改变观察面；在石头上点击或滑动，决定实际下刀位置。</p>
+        <div class="choice-row">
+          <button data-cut="edge">边切</button><button data-cut="middle" class="selected">中切</button><button data-cut="color">追色</button>
+        </div>
+        <div class="knife-grid"><button data-knife="hand" class="selected"><b>🪚 手摇锯</b><small>切割 80 · 损料高</small></button><button data-knife="chisel"><b>🔨 气动擦窗</b><small>切割 160/次</small></button><button data-knife="wire"><b>⛓️ 金刚线</b><small>解锁 360 · 切割 80</small></button><button data-knife="double"><b>⚙️ 双刀切</b><small>切割 240/次</small></button><button data-knife="laser"><b>✨ 精密水刀</b><small>广告解锁一次 · 切割 80</small></button></div>
+        <button id="adInsurance" class="secondary">广告 · 切垮保障返还切割费</button>
+        <button id="cutButton" class="danger">确认下刀 · 80</button>
+      </div>
+      <div id="cutResult" class="result-card hidden"></div>
+    </section>
+
+    <section id="craft" class="scene">
+      <div id="materialSummary" class="paper"></div>
+      <button id="adJadeGift" class="secondary wide">🎬 看视频 · 领取 1 份随机玉料</button>
+      <div class="expense-bar">工坊耗材随品类扣除；成品可能出现工艺瑕疵。<button id="adPolish">广告 · 大师精修下一件</button></div>
+      <div class="recipe-grid">
+          <button data-craft="ring"><span>💍</span><b>戒面</b><small>需 1 份玉料 · 120</small></button>
+          <button data-craft="pendant"><span>📿</span><b>吊坠</b><small>需 2 份玉料 · 260</small></button>
+          <button data-craft="bangle"><span>⭕</span><b>手镯</b><small>需 3 份玉料 · 480</small></button>
+      </div>
+      <div id="jewelryList" class="card-list compact"></div>
+    </section>
+
+    <section id="shop" class="scene">
+      <div class="hero"><div><small>掌柜柜台</small><strong>明码标价，也可议价</strong></div></div>
+      <div id="shopList" class="card-list"></div>
+    </section>
+
+    <section id="auction" class="scene">
+      <div class="auction-hall"><span class="lantern">灯</span><div><small>玉华拍卖行</small><strong>落槌无悔</strong></div><span class="lantern">彩</span></div>
+      <div id="auctionList" class="card-list"></div>
+      <button id="adPublicity" class="secondary wide">广告 · 拍卖宣传增加买家</button>
+      <div id="auctionStage" class="auction-stage hidden">
+        <div id="auctionItem"></div><div id="bidLog" class="bid-log"></div>
+        <button id="nextBid" class="primary">开始竞价</button>
+      </div>
+    </section>
+
+    <nav>
+      <button data-scene="market" class="active">🏪<span>商铺</span></button>
+      <button data-scene="wash">💧<span>洗石</span></button>
+      <button data-scene="cut">⚙️<span>切石</span></button>
+      <button data-scene="craft">💎<span>珠宝</span></button>
+      <button data-scene="shop">🧾<span>买卖</span></button>
+      <button data-scene="auction">🔨<span>拍卖</span></button>
+    </nav>
+  </main>
+  <div id="splash" class="splash"><button id="menuButton" class="menu-pill">☰ 掌柜手册</button><div class="splash-title"><small>只剩3000块</small><h2>开石翻身记</h2><strong>一刀见玉</strong><p>打灯 · 擦窗 · 开石 · 雕琢 · 拍卖</p></div><div class="splash-stones"><i></i><i></i></div><button id="startJourney" class="continue-button">开始今日赌石</button><small class="fair-note">纯虚拟金币 · 石胚生成后结果固定</small></div>
+  <div id="toast" class="toast"></div>
+  <div id="adModal" class="ad-modal hidden"><div><b>激励视频</b><p id="adText">完整观看后解锁工具</p><i id="adProgress"></i><button id="adClose" disabled>播放中…</button></div></div>
+  <script src="ad-config.js"></script>
+  <script src="ads.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

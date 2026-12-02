@@ -1,0 +1,15 @@
+.silver-order{margin:0 0 12px;padding:9px 13px;background:#30382d;border-left:2px solid #b79a63;color:#e3d7bc;font-size:14px}
+.silver-status{font-size:13px;letter-spacing:.08em;color:#d7ba80}
+.silver-instruction{min-height:2.8em;line-height:1.45;margin:5px 0 9px;color:#fff1d1}
+.silver-bench{position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;border:4px ridge #7a6847;background:radial-gradient(ellipse at 40% 32%,#717360 1%,#465049 38%,#2c322c 70%,#242420);box-shadow:inset 0 0 25px #191b15}
+.silver-bench:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(94deg,transparent 0 48px,#d9bb8714 49px,transparent 52px),repeating-linear-gradient(2deg,transparent 0 7px,#100e0b10 8px,transparent 10px)}
+.silver-bench svg{display:block;width:100%;height:clamp(210px,35svh,312px);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.silver-bench svg:active{cursor:grabbing}
+.silver-bench[data-mirror-stage="4"] svg,.silver-bench[data-mirror-stage="6"] svg{cursor:auto;touch-action:pan-y}
+.silver-bench .silver-photo,.silver-bench .silver-glint{transition:opacity .12s}
+.silver-light{display:grid;align-items:center;grid-template-columns:auto 1fr auto;width:100%;gap:12px;color:#eadcc1;font-size:14px;letter-spacing:0}
+.actions .silver-light input{appearance:none;background:transparent;cursor:ew-resize;margin:0;height:44px;touch-action:none;accent-color:#fbe1aa}
+.silver-light input::-webkit-slider-runnable-track{height:8px;border-radius:5px;background:linear-gradient(90deg,#6a776b 0 62%,#e2bd78 62% 84%,#6a776b 84% 100%);border:1px solid #bba37c}
+.silver-light input::-moz-range-track{height:8px;border-radius:5px;background:linear-gradient(90deg,#6a776b 0 62%,#e2bd78 62% 84%,#6a776b 84% 100%);border:1px solid #bba37c}
+.silver-light input::-webkit-slider-thumb{appearance:none;width:24px;height:24px;margin-top:-9px;border:3px solid #4b4335;background:#ffebbd;border-radius:50%;box-shadow:0 1px 4px #181b15}
+.silver-light input::-moz-range-thumb{width:20px;height:20px;border:2px solid #4b4335;background:#ffebbd;border-radius:50%}

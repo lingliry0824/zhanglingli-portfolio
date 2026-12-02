@@ -1,0 +1,87 @@
+#booking-strip {display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 15px}
+#service-picker,#finish-switch,.spa-choices {display:flex;flex-wrap:wrap;gap:5px}
+#service-picker {padding:4px;background:#f1eaf1;border:1px solid #e5d8e5;border-radius:15px}
+#service-picker button,#finish-switch button,.spa-choices button,.small-action {
+  border:1px solid transparent;padding:7px 13px;border-radius:10px;color:#75627b;font-size:13px;font-weight:700;
+}
+#service-picker button[aria-pressed=true],#finish-switch button[aria-pressed=true],.spa-choices button[aria-pressed=true] {
+  background:#fffdfb;border-color:#d8bfdc;color:#765186;box-shadow:0 2px 4px #553a5e0c;
+}
+#goal-summary {display:grid;grid-template-columns:auto auto;gap:4px 16px;min-width:220px;font-size:12px;color:#745e73}
+#goal-summary strong {font-size:13px} #goal-summary span {text-align:right}
+.salon-progress {grid-column:1/-1;height:6px;border-radius:8px;background:#eae0e7;overflow:hidden}
+.salon-progress i {display:block;height:100%;background:linear-gradient(90deg,#c39ad0,#d29aa8);border-radius:8px;transition:width .3s}
+#finish-switch {margin-top:12px}#finish-switch button,.spa-choices button,.small-action {background:#f5eef4;border:1px solid #e5d7e5}
+.difficulty {padding:3px 7px;background:#f4edf7;border-radius:8px;font-size:11px;color:#79578c}
+.brief {font-size:12px;color:#745e72;line-height:1.65}.brief summary {cursor:pointer;font-weight:650;padding:5px 0}
+.brief p {margin:4px 0}.order .tags{display:block}.tags .brief-top {display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.nail-card {display:flex;gap:3px;margin-top:8px;justify-content:space-between}
+.nail-card span {display:grid;justify-items:center;gap:2px;min-width:36px;font-size:11px;color:#7c687c}
+.sample-tip {display:grid;place-items:center;width:21px;height:27px;border-radius:48% 48% 40% 40%;border:1px solid #76557242;background:var(--color);font:700 12px Georgia;color:white;text-shadow:0 1px 2px #805470}
+.sample-tip.p1 {background:linear-gradient(to bottom,#fff5e8 0 22%,var(--color) 23%)}
+.sample-tip.p2 {background:linear-gradient(to bottom,#fff0f1,var(--color) 80%)}
+.sample-tip.p3 {background:radial-gradient(circle,#fff8ed 1px,transparent 1.7px) 0 0/6px 7px,var(--color)}
+.pattern-token {width:27px;height:34px;--color:#c389b1}
+.spa-table {height:clamp(330px,31vw,435px);position:relative;background:#e3d5e6 url(assets/gingham.webp) center/auto 100%;display:grid;place-items:center;overflow:hidden}
+#spa-art {position:relative;width:min(100%, 150cqh);aspect-ratio:3/2;max-height:100%}
+.spa-table {container-type:size} #spa-art img,#spa-pad {position:absolute;inset:0;width:100%;height:100%}
+#spa-pad {touch-action:none;user-select:none;cursor:crosshair}#spa-pad:focus-visible {outline:2px dashed #aa82ae;outline-offset:-3px}
+#spa-readout {position:absolute;top:14px;right:14px;border-radius:18px;padding:6px 10px;background:#fffdf9ee;color:#705975;font:700 13px system-ui;pointer-events:none}
+#spa-tag,.spa-table .art-guide {pointer-events:none}
+#spa-controls {margin-top:12px;display:flex;align-items:center;gap:11px;flex-wrap:wrap;min-height:52px}
+.spa-choices {gap:6px}.spa-choices button[aria-pressed=true]{background:#f2e4f4}
+.temp-controls {display:flex;align-items:center;gap:7px;font-size:14px;color:#715d76}
+.temp-controls button {padding:6px 10px;border:1px solid #e0d1dd;background:#fff7fa;border-radius:8px;font-weight:700}
+.spa-note {font-size:13px;line-height:1.5;color:#766579}
+#pressure-track {height:15px;border-radius:12px;background:#eadfea;position:relative;margin-top:9px}
+#pressure-track b {position:absolute;top:0;height:100%;border-radius:8px;background:#a5c7ac}
+#pressure-track i {position:absolute;top:-3px;height:21px;width:4px;border-radius:4px;background:#684977;transform:translateX(-50%)}
+.score-lines {list-style:none;text-align:left;padding:0;margin:9px 0;color:#775f76;font-size:13px}
+.score-lines li,.goal-item,.payout-row {display:flex;justify-content:space-between;gap:9px;align-items:center;padding:4px 0}
+.score-lines b,.payout-row b{white-space:nowrap}.receipt .money{font-size:25px}
+.payout-row {font-size:13px;color:#776576;border-top:1px dashed #e5d8df;padding-top:7px}
+.goal-award {padding:8px;margin-top:8px;border-radius:10px;background:#fff2cf;color:#8a602d;font-size:13px;font-weight:750}
+.new-level {margin-top:7px;color:#76578a;font-size:12px}
+.receipt .salon-progress {margin:6px 0}
+#paid-amount {font-variant-numeric:tabular-nums}
+#help-guide {font:750 17px/1 Georgia,serif;color:#82608f;flex:none}
+#first-guide {
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:#fffaf3;border:1px solid #e3cfae;border-left:4px solid #c79954;
+  padding:10px 14px;margin:0 0 13px;border-radius:14px;
+}
+.guide-copy small {display:inline-block;color:#806639;font-size:12px;font-weight:700;margin-right:8px}
+.guide-copy strong {font-size:15px;color:#61476a}
+.guide-copy p {font-size:13px;line-height:1.5;color:#705f71;margin:3px 0 0}
+.guide-actions {display:flex;align-items:center;gap:7px;flex:none}
+.guide-actions .primary {min-height:32px;padding:5px 10px;font-size:13px}
+#guide-skip {color:#79697b;text-decoration:underline;text-underline-offset:3px;font-size:12px;min-height:32px}
+.guide-target {outline:2px dashed #ac7943;outline-offset:2px}
+.hit.guide-target {outline:2px solid #9c629f;background:#fff8e829;box-shadow:0 0 0 4px #fff7e5ad}
+#work-pad.guide-target,#spa-pad.guide-target {outline-offset:-3px}
+#guide-receipt {background:#fbf1dc;border-radius:10px;padding:9px 12px;margin-top:10px;font-size:13px;color:#715c3c}
+@media(max-width:550px){
+  #first-guide{padding:8px 10px;align-items:flex-start;gap:5px}
+  .guide-actions{flex-direction:column;gap:0}
+  .guide-copy small{font-size:11px}.guide-copy strong{font-size:14px}
+  .guide-copy p{font-size:12px}
+}
+.goal-section {margin:14px 0}.goal-item{border-bottom:1px dashed #e6dce4;font-size:13px}.goal-item span{color:#88748a}
+.care-print {aspect-ratio:3/2;position:relative;background-position:center;background-size:cover;overflow:hidden}
+.care-print span {position:absolute;bottom:8px;left:8px;font-size:11px;color:#624d6a;background:#fffdf8e8;padding:3px 8px;border-radius:9px}
+.receipt .care-print{margin:12px 0;border-radius:12px}
+@media(max-width:700px){
+  #booking-strip{align-items:stretch;flex-direction:column;gap:8px}
+  #service-picker{align-self:flex-start}#goal-summary{min-width:0;gap:3px 6px}
+}
+@media(max-width:550px){
+  #booking-strip{margin-bottom:10px}#service-picker{width:100%;flex-wrap:nowrap}#service-picker button{flex:1;padding:6px}
+  .spa-table{height:auto;aspect-ratio:1.27;container-type:inline-size}#spa-art{width:100%}
+  #spa-controls{gap:6px;min-height:45px}.spa-choices button,.small-action{padding:6px 9px}
+  .nail-card span {min-width:26px}.brief{font-size:11px}
+  .order .reward{grid-column:2}.order .tags{min-width:0}
+}
+@media (max-width:600px) {
+  .brand strong{font-size:clamp(14px,4vw,19px);letter-spacing:.02em}
+  .brand small{letter-spacing:.18em}
+}
